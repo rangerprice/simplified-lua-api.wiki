@@ -7,53 +7,61 @@ With SLA, you can:
 * Get the value of a global variable (including string, table, int)
 * Call a lua function
 * Send parameters to a lua function
-* Make complex lua operations, directly write lua code and execute it.
+* Make complex lua operations, directly by writing lua code and execute it.
 
 Because the SLA is very easy to use. All How-to will be displayed here.
 
 ### Use SLA in a project
 To use SLA in your project, just download all .h and cpp files, link them to your compiler and don't forget to
 add this line to your cpp file: `#include "sla.h"`
-Before using SLA, you first need to create an execution context. You must provide your lua file to SLA. Once done, SLA will work on it. As you can see below:
+Before using SLA, you first need to create an execution context. Use `open()` or the overloaded sla constructor(that use `open()`) to do it. `open()` takes two parameter, the first argument is a path to a lua file. The second argument is a bool that indicate to sla, whether or not open all the standard lua libraries. The second argument have a default value: true.  
 
-`
-
-    string file_path = "/path/to/your/lua/file.lua";
-
-    Sla* context = new Sla(file_path); // create execution context
-
-    // Make all what you want...
-
+`   
+    
+    const string file_path = "/path/to/your/lua/file.lua";
+    
+    Sla* context = new Sla(file_path); // create execution context and open all the default libraries
+    context->open(file_path); // same as above  
+    context->open(file_path, false) // same as above, but open any standard lua libraries.
+    Sla* context = new Sla(file_path, false); // same as above
 `
 
 
 ### Get the value of a global variable
 
-SLA provides 2 functions to get the value of a global lua variable.
-* Sla::getInt(string varname)
-* Sla::getStr(string varname)
-
-getInt() allows you to get the value of a global lua variable, that contains a number.
-
-getStr() allows you to get the value of a global lua variable, that contains a string.
-
-To use those functions, you just have to pass the name of the global variable in parameter. The function will return the value of the variable. As you can see in the example below
+Sla provides one member function to get the value of a global lua variable.
+* get(const std::string & varname);
 
 Assuming we have this lua file:
 
-`nb1 = 55`
+    var = "Banana :hap: "
+    var2 = {"lemon", "apple", "tangerine", "orange", "pineapple"}
+    var3 = 55
+    var4 = 55.55
 
-`str = "Some characters..."`
+    function printThis(data) 
+	print(data)
 
-And this cpp file:
+	return "yes", "Hello ! ", "success !"
+    end
 
-`int val = context->getInt("nb1"); // val = 55 `
+This is a way to get the value of a global variable 
 
-`string val2 = context->getStr("str"); // val2 = "Some characters..."`
+	cout << context->get("var") << endl; // print "Banana :hap:"
+	cout << context->get("var2", 4) << endl; // access to the lua global table var2 at key 4 and print "orange" 
+	cout << context->get("var2", 1) << endl; // access to the lua global table var2 at key 1 and print "lemon" 
+	cout << context->get("var2", 5) << endl; // access to the lua global table var2 at key 1 and print "pineapple" 
+	cout << context->get("var3") << endl; // print 55
+	cout << context->get("var4") << endl; // print 55.55
 
 ### Call a lua function
 
-To call a lua function, you just have to use: Sla::call() and pass the name of your function.
+To call a lua function, Sla provide the `call()` member function. 
+* call(const std::string & fname, ...);
+
+The first argument of call() take a string representing the name of the global lua function to call.
+And the second parameter, a list of argument that will be passed to the lua function.
+
 Example:
 
 `context->call("name_of_the_function");`
