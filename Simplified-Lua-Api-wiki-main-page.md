@@ -88,6 +88,8 @@ Example:
 	context->call("printThis", p1); // print "Hello World !" 
 
 
+### Lua code execution
+
 You can execute lua code using `exec()` member function.
 
 `	context->exec("print('Hello World !')"); // print "Hello World !"`
