@@ -1,6 +1,6 @@
 ##Simplified Lua API Wiki
 #Overview
-The Simplified Lua Api (abreged SLA) is a simple, lightweight, and object oriented cross-plateform library written in C++ and forked from the C API provided by Lua that allows the user to manipulate Lua Scripts easly. Just call one function, and do whatever you want.
+The Simplified Lua Api (abreged SLA) is a simple, lightweight, and object oriented cross-plateform library written in C++ 14 and forked from the C API provided by Lua that allows the user to manipulate Lua Scripts easly. Just call one function, and do whatever you want.
 You can customize SLA to add more functions, directly using Lua C API.
 
 With SLA, you can:
@@ -61,7 +61,28 @@ To call a lua function, Sla provide the `call()` member function.
 
 The first argument of call() take a string representing the name of the global lua function to call.
 And the second parameter, a list of argument that will be passed to the lua function.
+A parameter must have the following conditions:
+* The parameter must be a std::pair object.
+* The first value of the std::pair must be the value of the parameter
+* The second value of the std::pair must be of type: SlaCore::DataType.
+
+		enum class DataType {
+			INT, 
+			NUM, 
+			STR, 
+			BOOL, 
+			NIL, 
+			FUNC // not yet implemented
+		};
+
+
 
 Example:
 
-`context->call("name_of_the_function");`
+	const pair<const string, SlaCore::DataType> p1 = make_pair("Hello World !", SlaCore::DataType::STR); // a string parameter
+	const pair<const int, SlaCore::DataType> p2 = make_pair(55, SlaCore::DataType::INT); // a integer parameter
+	const pair<const bool, SlaCore::DataType> p3 = make_pair(true, SlaCore::DataType::BOOL); // a boolean parameter
+	const pair<const void*, SlaCore::DataType> p4 = make_pair(nullptr, SlaCore::DataType::NIL); // a nil(NULL) parameter
+	//...
+
+	context->call("printThis", p1); // print "Hello World !" 
