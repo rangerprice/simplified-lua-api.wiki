@@ -1,6 +1,6 @@
 ##Simplified Lua API Wiki
 #Overview
-The Simplified Lua Api (abreged SLA) is a simple, lightweight, and object oriented cross-plateform library written in C++ 14 and forked from the C API provided by Lua that allows the user to manipulate Lua Scripts easly. Just call one function, and do whatever you want.
+The Simplified Lua Api (abreged SLA) is a hight level library in C++14 that add many abstraction layer  to the C API provided by Lua, resulting in a hight level interface alternative to the low level C API.
 You can customize SLA to add more functions, directly using Lua C API.
 
 With SLA, you can:
@@ -86,3 +86,8 @@ Example:
 	//...
 
 	context->call("printThis", p1); // print "Hello World !" 
+
+
+You can execute lua code using `exec()` member function.
+
+`	context->exec("print('Hello World !')"); // print "Hello World !"`
