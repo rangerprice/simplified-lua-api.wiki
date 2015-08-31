@@ -93,3 +93,8 @@ Example:
 You can execute lua code using `exec()` member function.
 
 `	context->exec("print('Hello World !')"); // print "Hello World !"`
+
+
+### Sla internal architecture
+
+To customize sla, you need to implement low level features and internal sla mechanism in SlaCore.hpp and SlaCore.cpp, then add member functions in Sla.hpp and Sla.cpp that use low level features of SlaCore.hpp and that provide basic hight level interface to the user.
