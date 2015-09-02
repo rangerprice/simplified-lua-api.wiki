@@ -1,6 +1,6 @@
 ##Simplified Lua API Wiki
 #Overview
-The Simplified Lua Api (abreged SLA) is a hight level library in C++14 that add many abstraction layer  to the C API provided by Lua, resulting in a hight level interface alternative to the low level C API.
+The Simplified Lua Api (abreged SLA) is a hight level library written in C++14 that add many abstraction layer  to the C API provided by Lua, resulting in a hight level interface alternative to the low level C API.
 You can customize SLA to add more functions, directly using Lua C API.
 
 With SLA, you can:
