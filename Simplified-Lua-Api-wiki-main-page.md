@@ -50,7 +50,7 @@ This is a way to get the value of a global variable
 	cout << context->get("var") << endl; // print "Banana :hap:"
 	cout << context->get("var2", 4) << endl; // access to the lua global table var2 at key 4 and print "orange" 
 	cout << context->get("var2", 1) << endl; // access to the lua global table var2 at key 1 and print "lemon" 
-	cout << context->get("var2", 5) << endl; // access to the lua global table var2 at key 1 and print "pineapple" 
+	cout << context->get("var2", 5) << endl; // access to the lua global table var2 at key 5 and print "pineapple" 
 	cout << context->get("var3") << endl; // print 55
 	cout << context->get("var4") << endl; // print 55.55
 
